@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        .send_room_message{
+            display: flex;
+            flex-direction: column;
+            width: 400px;
+            border: 5px solid black;
+            padding: 20px;
+        }
+    </style>
 </head>
 <body>
 <div class="message_display"></div>
@@ -19,7 +28,9 @@
 </form>
 
 <form class="send_room_message">
+    <label for="room">Enter same name as room </label>
     <input class="room" type="text" value="">
+    <label for="message">type your message here</label>
      <input class="message" type="text" value="">
     <button type="submit">Send to Room</button>
 </form>
