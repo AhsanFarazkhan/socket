@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<div class="message_display"></div>
+<form class="room_join">
+    <input class="room_name" type="text" value="">
+    <button type="submit">Join Room</button>
+</form>
+
+
+<form class="leave_room">
+    <input class="leave_room_name" type="text" value="">
+    <button type="submit">Leave Room</button>
+</form>
+
+<form class="send_room_message">
+    <input class="room" type="text" value="">
+     <input class="message" type="text" value="">
+    <button type="submit">Send to Room</button>
+</form>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+      const room_join = document.querySelector('.room_join');
+      const room_name=document.querySelector('.room_name');
+
+
+      const send_room_message = document.querySelector('.send_room_message');
+      const room=document.querySelector('.room');
+      const message=document.querySelector('.message');
+
+
+      const leave_room=document.querySelector('.leave_room');
+      const leave_room_name=document.querySelector('.leave_room_name');
+
+      // joining room
+    room_join.addEventListener('submit',(e)=>{
+        e.preventDefault();
+        socket.emit('room_name',room_name.value);
+    });
+
+    
+    send_room_message.addEventListener('submit',(e)=>{
+        e.preventDefault();
+     
+        socket.emit('sendToRoom',{room:room.value,message:message.value});
+    });
+
+
+    leave_room.addEventListener('submit',(e)=>{
+        e.preventDefault();
+        socket.emit('leave',leave_room_name.value)
+    })
+
+    socket.on("roomMessage", (msg) => {
+ 
+        document.querySelector('.message_display').innerHTML+=msg;
+      });
+
+      </script>
+</body>
+</html>
